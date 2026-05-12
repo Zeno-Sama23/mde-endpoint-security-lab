@@ -1,0 +1,9 @@
+// Advanced Hunting — Suspicious Network Connections
+// MITRE ATT&CK: T1071 - Application Layer Protocol / C2
+// Requires: MDE Plan 2 / Microsoft 365 E5
+
+DeviceNetworkEvents
+| where RemotePort in (4444, 1337, 8080, 9001, 6666, 31337)
+| where InitiatingProcessFileName !in~ ("chrome.exe", "firefox.exe", "msedge.exe")
+| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

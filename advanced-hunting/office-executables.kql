@@ -1,0 +1,13 @@
+// Advanced Hunting — Office Applications Creating Executables
+// MITRE ATT&CK: T1566.001 - Phishing: Spearphishing Attachment
+// Requires: MDE Plan 2 / Microsoft 365 E5
+
+DeviceFileEvents
+| where InitiatingProcessFileName in~ ("WINWORD.EXE", "EXCEL.EXE", "POWERPNT.EXE", "OUTLOOK.EXE")
+| where FileName endswith ".exe"
+    or FileName endswith ".bat"
+    or FileName endswith ".ps1"
+    or FileName endswith ".vbs"
+    or FileName endswith ".dll"
+| project Timestamp, DeviceName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine
+| order by Timestamp desc

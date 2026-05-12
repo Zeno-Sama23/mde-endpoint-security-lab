@@ -1,0 +1,18 @@
+// Advanced Hunting — Suspicious PowerShell Execution
+// MITRE ATT&CK: T1059.001 - Command and Scripting Interpreter: PowerShell
+// Requires: MDE Plan 2 / Microsoft 365 E5
+
+DeviceProcessEvents
+| where FileName == "powershell.exe"
+| where ProcessCommandLine has_any (
+    "-enc",
+    "-EncodedCommand",
+    "IEX",
+    "Invoke-Expression",
+    "DownloadString",
+    "DownloadFile",
+    "WebClient",
+    "Bypass"
+)
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName
+| order by Timestamp desc
